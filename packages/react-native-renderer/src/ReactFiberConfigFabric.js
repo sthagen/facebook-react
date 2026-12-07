@@ -69,6 +69,7 @@ import {
 } from './ReactNativeFiberInspector';
 
 import {passChildrenWhenCloningPersistedNodes} from 'shared/ReactFeatureFlags';
+import {viewTransitionEnabled} from './ReactNativeFeatureFlags';
 import {REACT_CONTEXT_TYPE} from 'shared/ReactSymbols';
 import type {ReactContext} from 'shared/ReactTypes';
 
@@ -372,7 +373,7 @@ export function shouldSetTextContent(type: string, props: Props): boolean {
   // But creates an additional child Fiber for raw text children.
   // No additional native views are created though.
   // It's not clear to me which is better so I'm deferring for now.
-  // More context @ github.com/facebook/react/pull/8560#discussion_r92111303
+  // More context @ github.com/react/react/pull/8560#discussion_r92111303
   return false;
 }
 
@@ -553,6 +554,10 @@ export function cloneHiddenTextInstance(
   text: string,
 ): TextInstance {
   throw new Error('Not yet implemented.');
+}
+
+export function isViewTransitionEnabledInPersistenceMode(): boolean {
+  return viewTransitionEnabled();
 }
 
 export function createContainerChildSet(): ChildSet {
